@@ -19,7 +19,7 @@ public class quiz_summary {
 
     //returns total question count
     private int getQuestionCount() {
-        int count = 0;
+        int count = 0; //update later
         return count;
     }
 
