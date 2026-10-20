@@ -1,20 +1,22 @@
 public class quiz_summary {
     
     //prints out a summary of the users quiz result
-    public String quiz_summary() {
-        String result ="";
+    public void quiz_summary() {
+        String result ="fail";  //update later
         int questioncount = getQuestionCount();
 
         //For each question...
         for (int x=0;x<questioncount;x++) {
-            //get questiom
+            //get question
+            //get question difficuty
             //get result
 
             //print question (difficulty) and user result
+            System.out.println();
         }
 
 
-        return result;
+        return void;
     }
 
     //returns total question count
