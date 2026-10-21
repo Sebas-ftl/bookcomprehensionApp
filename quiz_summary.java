@@ -16,12 +16,12 @@ public class quiz_summary {
         }
 
 
-        return void;
+        return;
     }
 
     //returns total question count
     private int getQuestionCount() {
-        int count = 0; //update later
+        int count = 5; //update later
         return count;
     }
 
