@@ -83,11 +83,6 @@ public class Main {
             System.out.println("Next difficulty: " + level);
         }
 
-        // Quiz ends only after all five questions
-        System.out.println("\n==========================");
-        System.out.println("Quiz Completed!");
-        System.out.println("Final Score: " + score + "/5");
-
         if (score >= PASS_SCORE) {
 
             System.out.println("PASS!");
