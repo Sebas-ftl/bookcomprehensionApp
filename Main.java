@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class Main {
@@ -9,7 +8,9 @@ public class Main {
 
     static final int TOTAL_QUESTIONS = 5;
     static final int PASS_SCORE = 3;
-
+   static Version0IO questionReader = new Version0IO(); 
+   static Version0IO chapterReader = new Version0IO();  
+    
     // Move difficulty up after a correct answer
     public static Difficulty increaseLevel(Difficulty level) {
         switch (level) {
@@ -51,10 +52,17 @@ public class Main {
 
             System.out.println("\nQuestion " + k + " of 5");
             System.out.println("Current difficulty: " + level);
+            Question currentQuestion = questionReader.pickQuestion(level);
 
             // Version 0:
             // Same question sequence for repeated attempts.
             // Actual question text can be connected later.
+            System.out.println(currentQuestion);
+            for(int i = 0; i < currentQuestion.getanswerList().length; i++) {
+               System.out.println(currentQuestion.getanswerList()[i]);
+            }
+          
+            
 
             System.out.print("Was the answer correct? (y/n): ");
             String answer = scanner.nextLine().trim();
@@ -99,7 +107,7 @@ public class Main {
                 "Please return to Chapter " + chapter
                 + " and review the reading."
             );
-
+            
             return false;
         }
     }
@@ -111,11 +119,16 @@ public class Main {
         int chapter = 1;
 
         System.out.println("Adaptive Reading Quiz System");
+        
+        questionReader.intakeQuestions("Question_Bank.txt");
 
         while (true) {
 
             System.out.println("\nRead Chapter " + chapter);
-            System.out.print(
+            
+            chapterReader.intakeChapter("Chapter_" + chapter + "_SherlockStudy.txt");
+            
+            System.out.println(
                 "Finished reading? Start quiz? (y/n): "
             );
 
