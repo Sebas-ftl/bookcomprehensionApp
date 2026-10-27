@@ -1,65 +1,67 @@
 Medium
-Question 1 What is my name?
-A Jake
-B Jacob
-C Jaycob
-D Jakob
-B
-Question 2 Who is that?
-A Me
-B Someone else
-C Other Person
-D Your mom
-B
-Question 3 Why did that happen?
-A 
-B 
-C 
-D 
-A
-Question 4 How?
-A 
-B 
+Why did Watson decide to find cheaper accommodation in London?
+A. He wanted to live closer to the hospital.
+B. He disliked his hotel staff.
+C. His expenses were becoming too high for his income.
+D. He wanted to move closer to Stamford.
 C
-D
-D
-Question 5 When?
-A
+How did Watson escape from the battlefield after being wounded?
+A. He escaped by himself.
+B. Stamford rescued him.
+C. Murray carried him to safety using a pack-horse.
+D. British soldiers transported him by train.
+C
+Why was Stamford hesitant about introducing Watson to Holmes?
+A. Holmes refused to share rooms with anyone.
+B. Holmes was known for stealing scientific equipment.
+C. Holmes had unusual scientific interests and eccentric habits.
+D. Holmes was planning to leave London.
+C
+What was the main purpose of Holmes's newly discovered chemical test?
+A. To identify different types of poison.
+B. To detect bloodstains accurately, even when old or diluted.
+C. To determine a person's blood type.
+D. To measure the temperature of blood.
 B
+Why did Watson prefer a quiet roommate?
+A. He needed to prepare for medical examinations.
+B. He disliked all social interaction.
+C. His experiences in Afghanistan had affected his health and nerves.
+D. He wanted to concentrate on writing a book.
 C
-D
-C
+
 Easy
-Question 1
-A False
-B True
-C False
-D False
+Who is the Narrator of Chapter 1?
+A. Sherlock Holmes
+B. Dr. John Watson
+C. Stamford
+D. Murray
 B
-Question 2
-A False
-B False
-C True
-D False
+Where did Dr. Watson serve as an army surgeon?
+A. France
+B. Germany
+C. Afghanistan
+D. America
 C
-Question 3
-A False
-B True
-C False
-D False
+Who introduced Dr. Watson to Sherlock Holmes?
+A. Murray
+B. Stamford
+C. Professor Moriarty
+D. Inspector Lestrade
 B
-Question 4
-A True
-B False
-C False
-D False
-A
-Question 5
-A False
-B False
-C False
-D True
-D
+Where did Watson first meet Sherlock Holmes?
+A. A hotel
+B. A library
+C. A chemical laboratory
+D. A police station
+C
+On which street did Sherlock Holmes find rooms that he wanted to share?
+A. Oxford Street
+B. Baker Street
+C. Fleet Street
+D. Strand Street
+B
+
 Hard
 Question 1
 A False
