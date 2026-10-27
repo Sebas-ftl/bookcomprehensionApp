@@ -1,17 +1,26 @@
 public class quiz_summary {
     
-    String[] given_questions;
-    int[] question_points;
+    int question_count; 
+
+    //what needs to be stored?
+    // summary should give the question, their choice, correct choice if wrong, total score, pass or fail
+    int storedCount;
+
+    Question[] given_questions;
+    Main.Difficulty[] question_difficulties;
+    int[] user_selection;
+    int[] correct_answer;
 
     //prints out a summary of the users quiz result
-    public void quiz_summary() {
+    public void create_summary() {
         int total_quiz_score = 0;
-        int question_count = getQuestionCount();
         String status;
 
         //calcualte total score
         for (int x=0; x>question_count;x++) {
-            total_quiz_score =+ question_points[x];
+            if (user_selection[x] == correct_answer[x]) {
+                total_quiz_score++;
+            }
         }
         
         //Check if score is more than 50%, IF SO PASS
@@ -20,46 +29,55 @@ public class quiz_summary {
         } else {
             status = "FAIL";
         }
+        printSummary(status);
+        return;
+    }
 
-        //Print statement for each question
-        for (int x=0;x<question_count;x++) {
-            //get question
-            System.out.println(given_questions[x]);
-            //get question difficuty
-            System.out.println("");
-
-            //get result of question
-            if (question_points[x] == 1) {
-                System.out.println("Correct");
+    private void printSummary(String status) {
+        p("----- Quiz Summary -----");
+        for (int i = 0; i < question_count; i++) {
+            p("Question " + (i+1) + ": " + given_questions[i]);
+            p("You Selected " + user_selection[i]);
+            if (user_selection[i] == correct_answer[i]) {
+                p("Correct!");
             } else {
-                System.out.println("Wrong");
+                p("Incorrect, the correct answer was, \n " + correct_answer[i]);
             }
+            p("");
         }
-        System.out.println(total_quiz_score);
-        System.out.println(status);
+        p("Result: " + status);
+    }
 
+    private void p(String message) {
+        System.out.println(message);
+    }
 
+    // FUNDAMENTAL, SETS SIZE OF ALL STORED DATA TO QUESTION CT
+    public void setQuestionCount(int count) {
+        question_count = count;
+
+        given_questions = new Question[count];
+        question_difficulties= new Main.Difficulty[count];
+        user_selection = new int[count];
+        correct_answer = new int[count];
+
+        storedCount=0;
         return;
     }
 
-    // returns total question count
-    // doesnt really matter at the moment until we scale questions based on chapter 
-    private int getQuestionCount() {
-        int count = 5; //update later
-        return count;
+    public void setQuestionResult(Question question, Main.Difficulty level,int user_response, int correct) {
+        if (storedCount >= question_count) {
+            System.out.println("Error with question count, cannot store result");
+            return;
+        }
+        given_questions[storedCount] = question;
+        question_difficulties[storedCount] = level;
+        user_selection[storedCount] = user_response;
+        correct_answer[storedCount] = correct;
+
+        //preps for next
+        storedCount++;
     }
 
-    // method takes array of Strings containing the questions
-    private void getQuestions(String[] questions) {
-        given_questions = questions;
-        return;
-    }
-
-    // method takes array of ONLY 1 or 0
-    // 1 if point given | 0 if no point
-    private void getQuestionPoints(int[] credit) {
-        question_points = credit;
-        return;
-    }
 
 }
