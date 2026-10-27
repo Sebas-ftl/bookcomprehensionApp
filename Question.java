@@ -24,6 +24,10 @@ public class Question {
    public void setCorrectAnswer(int canswer) {
       this.canswerIndex = canswer;
    }
+
+   public int getCorrectAnswerIndex() {
+    return canswerIndex;
+   }
    
     @Override
     public String toString() {
