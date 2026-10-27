@@ -42,6 +42,9 @@ public class Main {
     // Run a five-question adaptive quiz
     public static boolean startQuiz(Scanner scanner, int chapter) {
 
+        quiz_summary summ = new quiz_summary();
+
+        summ.setQuestionCount(TOTAL_QUESTIONS);
         Difficulty level = Difficulty.MEDIUM;
         int score = 0;
 
@@ -106,6 +109,9 @@ public class Main {
             // Get the correct answer index from Question.java
             int correctIndex = currentQuestion.getCorrectAnswerIndex();
 
+            //add to quiz summary
+            summ.setQuestionResult(currentQuestion, level, selectedIndex ,correctIndex);
+
             // Automatically check the answer
             if (selectedIndex == correctIndex) {
 
@@ -134,6 +140,8 @@ public class Main {
         // Final quiz result
         System.out.println("\nFinal Score: "
                 + score + "/" + TOTAL_QUESTIONS);
+
+        summ.create_summary();
 
         if (score >= PASS_SCORE) {
 

@@ -1,0 +1,6 @@
+/**
+ * Difficulty
+ */
+public enum Difficulty {
+
+}
