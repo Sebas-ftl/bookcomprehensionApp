@@ -1,4 +1,6 @@
+
 import java.util.Scanner;
+import java.io.File;
 
 public class Main {
 
@@ -8,10 +10,8 @@ public class Main {
 
     static final int TOTAL_QUESTIONS = 5;
     static final int PASS_SCORE = 3;
-   static Version0IO questionReader = new Version0IO(); 
-   static Version0IO chapterReader = new Version0IO();  
-    
-    // Move difficulty up after a correct answer
+
+    // Increase difficulty after a correct answer
     public static Difficulty increaseLevel(Difficulty level) {
         switch (level) {
             case EASY:
@@ -25,7 +25,7 @@ public class Main {
         }
     }
 
-    // Move difficulty down after an incorrect answer
+    // Decrease difficulty after an incorrect answer
     public static Difficulty decreaseLevel(Difficulty level) {
         switch (level) {
             case HARD:
@@ -39,50 +39,90 @@ public class Main {
         }
     }
 
-    // Run a five-question quiz
+    // Run a five-question adaptive quiz
     public static boolean startQuiz(Scanner scanner, int chapter) {
 
         Difficulty level = Difficulty.MEDIUM;
         int score = 0;
 
         System.out.println("\nChapter " + chapter + " Quiz");
-        System.out.println("Starting difficulty: MEDIUM");
+        System.out.println("Starting difficulty: " + level);
 
         for (int k = 1; k <= TOTAL_QUESTIONS; k++) {
 
-            System.out.println("\nQuestion " + k + " of 5");
+            System.out.println("\nQuestion " + k + " of "
+                    + TOTAL_QUESTIONS);
             System.out.println("Current difficulty: " + level);
-            Question currentQuestion = questionReader.pickQuestion(level);
 
-            // Version 0:
-            // Same question sequence for repeated attempts.
-            // Actual question text can be connected later.
+            Question currentQuestion = Version0IO.pickQuestion(level);
+
+            if (currentQuestion == null) {
+                System.out.println("No question available for " + level);
+                return false;
+            }
+
+            // Display the question
             System.out.println(currentQuestion);
-            for(int i = 0; i < currentQuestion.getanswerList().length; i++) {
-               System.out.println(currentQuestion.getanswerList()[i]);
-            }
-          
-            
 
-            System.out.print("Was the answer correct? (y/n): ");
-            String answer = scanner.nextLine().trim();
+            // Display answer choices
+            String[] answers = currentQuestion.getanswerList();
 
-            while (!answer.equalsIgnoreCase("y")
-                    && !answer.equalsIgnoreCase("n")) {
-                System.out.print("Enter y or n: ");
-                answer = scanner.nextLine().trim();
+            if (answers == null || answers.length == 0) {
+                System.out.println("No answer choices available.");
+                return false;
             }
 
-            if (answer.equalsIgnoreCase("y")) {
+            for (int i = 0; i < answers.length; i++) {
+                System.out.println((i + 1) + ". " + answers[i]);
+            }
+
+            // Get student's answer
+            int studentAnswer;
+
+            while (true) {
+                System.out.print("\nEnter your answer (1-"
+                        + answers.length + "): ");
+
+                String input = scanner.nextLine().trim();
+
+                try {
+                    studentAnswer = Integer.parseInt(input);
+
+                    if (studentAnswer >= 1
+                            && studentAnswer <= answers.length) {
+                        break;
+                    }
+
+                    System.out.println("Invalid choice. Try again.");
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid number.");
+                }
+            }
+
+            // Convert 1-based user input to zero-based index
+            int selectedIndex = studentAnswer - 1;
+
+            // Get the correct answer index from Question.java
+            int correctIndex = currentQuestion.getCorrectAnswerIndex();
+
+            // Automatically check the answer
+            if (selectedIndex == correctIndex) {
 
                 score++;
-                System.out.println("Correct answer!");
+                System.out.println("\nCorrect answer!");
 
                 level = increaseLevel(level);
 
             } else {
 
-                System.out.println("Incorrect answer.");
+                System.out.println("\nIncorrect answer.");
+
+                if (correctIndex >= 0
+                        && correctIndex < answers.length) {
+                    System.out.println("Correct answer: "
+                            + answers[correctIndex]);
+                }
 
                 level = decreaseLevel(level);
             }
@@ -91,23 +131,24 @@ public class Main {
             System.out.println("Next difficulty: " + level);
         }
 
+        // Final quiz result
+        System.out.println("\nFinal Score: "
+                + score + "/" + TOTAL_QUESTIONS);
+
         if (score >= PASS_SCORE) {
 
             System.out.println("PASS!");
-            System.out.println(
-                "Chapter " + (chapter + 1) + " unlocked!"
-            );
+            System.out.println("Chapter "
+                    + (chapter + 1) + " unlocked!");
 
             return true;
 
         } else {
 
             System.out.println("FAIL!");
-            System.out.println(
-                "Please return to Chapter " + chapter
-                + " and review the reading."
-            );
-            
+            System.out.println("Please return to Chapter "
+                    + chapter + " and review the reading.");
+
             return false;
         }
     }
@@ -115,22 +156,32 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-
         int chapter = 1;
 
         System.out.println("Adaptive Reading Quiz System");
-        
-        questionReader.intakeQuestions("Question_Bank.txt");
+
+        // Load questions
+        Version0IO.intakeQuestions("Question_Bank.txt");
 
         while (true) {
 
+            String chapterFile = "Chapter_" + chapter
+                    + "_SherlockStudy.txt";
+
+            File file = new File(chapterFile);
+
+            if (!file.exists()) {
+                System.out.println("\nNo more chapters available.");
+                System.out.println("Session completed!");
+                break;
+            }
+
             System.out.println("\nRead Chapter " + chapter);
-            
-            chapterReader.intakeChapter("Chapter_" + chapter + "_SherlockStudy.txt");
-            
-            System.out.println(
-                "Finished reading? Start quiz? (y/n): "
-            );
+
+            Version0IO.intakeChapter(chapterFile);
+
+            System.out.print(
+                    "\nFinished reading? Start quiz? (y/n): ");
 
             String choice = scanner.nextLine().trim();
 
@@ -145,8 +196,7 @@ public class Main {
                 chapter++;
             }
 
-            // If failed, chapter remains unchanged.
-            // The student must review the same chapter.
+            // If failed, repeat the same chapter
         }
 
         scanner.close();
