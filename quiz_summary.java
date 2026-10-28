@@ -1,53 +1,65 @@
 public class quiz_summary {
     
+    // vars
     int question_count; 
-
-    //what needs to be stored?
-    // summary should give the question, their choice, correct choice if wrong, total score, pass or fail
     int storedCount;
-
     Question[] given_questions;
     Main.Difficulty[] question_difficulties;
     int[] user_selection;
     int[] correct_answer;
 
-    //prints out a summary of the users quiz result
+    //determines if user passed or failed, then call print summary
     public void create_summary() {
         int total_quiz_score = 0;
         String status;
 
         //calcualte total score
-        for (int x=0; x>question_count;x++) {
+        for (int x=0; x<question_count;x++) {
             if (user_selection[x] == correct_answer[x]) {
                 total_quiz_score++;
             }
         }
         
         //Check if score is more than 50%, IF SO PASS
-        if (((total_quiz_score / question_count)*100) > 50) {
+        double percentage = (double) total_quiz_score / question_count;
+        p(""+(percentage*100));
+        if ((percentage*100) > 50) {
             status = "PASS";
         } else {
             status = "FAIL";
         }
+
+        //print call
         printSummary(status);
         return;
     }
 
+    //Print statements for each question
     private void printSummary(String status) {
         p("----- Quiz Summary -----");
+
+        //per question displays wether correct or wrong
         for (int i = 0; i < question_count; i++) {
-            p("Question " + (i+1) + ": " + given_questions[i]);
-            p("You Selected " + user_selection[i]);
+            p("Question " + (i+1) + ": \n" + given_questions[i]);
+            String[] answers = given_questions[i].getanswerList();
+            p("You Selected,\n " + answers[user_selection[i]]);
+            p("");
             if (user_selection[i] == correct_answer[i]) {
                 p("Correct!");
             } else {
-                p("Incorrect, the correct answer was, \n " + correct_answer[i]);
+                p("Incorrect.");
+                if (correct_answer[i] >= 0 && correct_answer[i] < answers.length) {
+                    p("The correct answer was,");
+                    p(answers[correct_answer[i]]);
+                }
             }
             p("");
         }
+        //prints whether user passed of failed
         p("Result: " + status);
     }
 
+    //shorthand print statment
     private void p(String message) {
         System.out.println(message);
     }
@@ -65,6 +77,7 @@ public class quiz_summary {
         return;
     }
 
+    //takes information from main about the given questions
     public void setQuestionResult(Question question, Main.Difficulty level,int user_response, int correct) {
         if (storedCount >= question_count) {
             System.out.println("Error with question count, cannot store result");
