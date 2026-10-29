@@ -3,6 +3,11 @@ import java.io.File;
 
 public class Main {
 
+    public enum Difficulty {
+        EASY,
+        MEDIUM,
+        HARD
+    }
 
     static final int TOTAL_QUESTIONS = 5;
     static final int PASS_SCORE = 3;
