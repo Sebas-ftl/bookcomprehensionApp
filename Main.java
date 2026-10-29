@@ -132,9 +132,6 @@ public class Main {
 
                 level = decreaseLevel(level);
             }
-
-            System.out.println("Score: " + score);
-            System.out.println("Next difficulty: " + level);
         }
 
         // Final quiz result
