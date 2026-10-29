@@ -1,12 +1,8 @@
-
 import java.util.Scanner;
 import java.io.File;
 
 public class Main {
 
-    enum Difficulty {
-        EASY, MEDIUM, HARD
-    }
 
     static final int TOTAL_QUESTIONS = 5;
     static final int PASS_SCORE = 3;
@@ -140,20 +136,19 @@ public class Main {
 
         if (score >= PASS_SCORE) {
 
-            System.out.println("PASS!");
             System.out.println("Chapter "
                     + (chapter + 1) + " unlocked!");
 
             return true;
 
         } else {
-
-            System.out.println("FAIL!");
+            
             System.out.println("Please return to Chapter "
                     + chapter + " and review the reading.");
-
+            
             return false;
         }
+        
     }
 
     public static void main(String[] args) {
@@ -194,10 +189,35 @@ public class Main {
             }
 
             boolean passed = startQuiz(scanner, chapter);
-
-            if (passed) {
-                chapter++;
-            }
+            
+            System.out.println();
+            
+            while(true) {
+               System.out.println("What would you like to do?");
+               
+               if(passed == true) {
+                  System.out.println("N - Go on to the next chapter?");
+               }
+               
+               System.out.println("R - Review or retry this chapter");
+               System.out.println("Q - Quit");
+               
+               System.out.println("Enter your choice.");
+               String nextChoice = scanner.nextLine().trim();
+               
+               if(nextChoice.equalsIgnoreCase("N") && passed) {
+                  chapter++;
+                  break;
+               } else if(nextChoice.equalsIgnoreCase("R")) {
+                  break;
+               } else if(nextChoice.equalsIgnoreCase("Q")) {
+                  System.out.println("Session Ended.");
+                  scanner.close();
+                  return;
+               } else {
+                  System.out.println("Please use a valid input.");
+               }
+            } 
 
             // If failed, repeat the same chapter
         }
