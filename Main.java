@@ -54,7 +54,6 @@ public class Main {
 
             System.out.println("\nQuestion " + k + " of "
                     + TOTAL_QUESTIONS);
-            System.out.println("Current difficulty: " + level);
 
             Question currentQuestion = Version0IO.pickQuestion(level);
 
