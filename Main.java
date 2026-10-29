@@ -49,7 +49,6 @@ public class Main {
         int score = 0;
 
         System.out.println("\nChapter " + chapter + " Quiz");
-        System.out.println("Starting difficulty: " + level);
 
         for (int k = 1; k <= TOTAL_QUESTIONS; k++) {
 
