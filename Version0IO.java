@@ -1,5 +1,4 @@
-
-import java.io.BufferedReader;
+   import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
@@ -211,7 +210,7 @@ public class Version0IO {
     }
 
     // Select the next question based on difficulty
-    public static Question pickQuestion(Main.Difficulty level) {
+    public static Question pickQuestion(Difficulty level) {
 
         switch (level) {
 

@@ -4,7 +4,7 @@ public class quiz_summary {
     int question_count; 
     int storedCount;
     Question[] given_questions;
-    Main.Difficulty[] question_difficulties;
+    Difficulty[] question_difficulties;
     int[] user_selection;
     int[] correct_answer;
 
@@ -69,7 +69,7 @@ public class quiz_summary {
         question_count = count;
 
         given_questions = new Question[count];
-        question_difficulties= new Main.Difficulty[count];
+        question_difficulties= new Difficulty[count];
         user_selection = new int[count];
         correct_answer = new int[count];
 
@@ -78,7 +78,7 @@ public class quiz_summary {
     }
 
     //takes information from main about the given questions
-    public void setQuestionResult(Question question, Main.Difficulty level,int user_response, int correct) {
+    public void setQuestionResult(Question question, Difficulty level,int user_response, int correct) {
         if (storedCount >= question_count) {
             System.out.println("Error with question count, cannot store result");
             return;
