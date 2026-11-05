@@ -1,4 +1,4 @@
-
+import java.nio.file.Path;
 import java.util.Scanner;
 import java.io.File;
 
@@ -40,7 +40,6 @@ public class Main {
     public static boolean startQuiz(Scanner scanner, int chapter) {
 
         quiz_summary summ = new quiz_summary();
-
         summ.setQuestionCount(TOTAL_QUESTIONS);
         Difficulty level = Difficulty.MEDIUM;
         int score = 0;
@@ -158,18 +157,16 @@ public class Main {
         int chapter = 1;
 
         System.out.println("Adaptive Reading Quiz System");
-
+         
         // Load questions
-        Version0IO.intakeQuestions("Question_Bank.txt");
+        Path path1 = Path.of("..", "data", "questions", "Question_BankChap" + chapter + ".txt");
+        Version0IO.intakeQuestions(path1.toFile());
 
         while (true) {
 
-            String chapterFile = "Chapter_" + chapter
-                    + "_SherlockStudy.txt";
+            Path path2 = Path.of("..", "data", "books", "Chapter_" + chapter + "_SherlockStudy.txt");
 
-            File file = new File(chapterFile);
-
-            if (!file.exists()) {
+            if (!path2.toFile().exists()) {
                 System.out.println("\nNo more chapters available.");
                 System.out.println("Session completed!");
                 break;
@@ -177,7 +174,7 @@ public class Main {
 
             System.out.println("\nRead Chapter " + chapter);
 
-            Version0IO.intakeChapter(chapterFile);
+            Version0IO.intakeChapter(path2.toFile());
 
             System.out.print(
                     "\nFinished reading? Start quiz? (y/n): ");

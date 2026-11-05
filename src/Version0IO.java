@@ -1,6 +1,9 @@
-   import java.io.BufferedReader;
+import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.io.File;
 
 public class Version0IO {
 
@@ -20,7 +23,7 @@ public class Version0IO {
     private static int hardCount = 0;
 
     // Read questions from Question_Bank.txt
-    public static void intakeQuestions(String fileName) {
+    public static void intakeQuestions(File filePath) {
 
         String difficulty = "";
 
@@ -38,7 +41,7 @@ public class Version0IO {
         hardIndex = 0;
 
         try (BufferedReader questionInput =
-                new BufferedReader(new FileReader(fileName))) {
+                new BufferedReader(new FileReader(filePath))) {
 
             String line;
 
@@ -256,10 +259,10 @@ public class Version0IO {
     }
 
     // Read and display chapter content
-    public static void intakeChapter(String fileName) {
+    public static void intakeChapter(File cFile) {
 
         try (BufferedReader chapterInput =
-                new BufferedReader(new FileReader(fileName))) {
+                new BufferedReader(new FileReader(cFile))) {
 
             String line;
 
