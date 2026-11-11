@@ -17,17 +17,32 @@ public class Library {
         // Elements
         Text title = new Text("Library");
         Button menuButton = new Button("Menu");
+
+        // Books
+        Button book1 = new Button("A Study in Scarlet");
         
         // Adding to Scene
         root.getChildren().add(title);
         root.getChildren().add(menuButton);
+        root.getChildren().add(book1);
 
+
+        // Positioning
+        root.setAlignment(title, Pos.TOP_CENTER);
         root.setAlignment(menuButton, Pos.BOTTOM_CENTER);
 
+        Scene scene = new Scene(root, 800, 600);
+
+        // Buttons
         menuButton.setOnAction(e -> {
             primaryWindow.setScene(menuScene);
         });
-        Scene scene = new Scene(root, 800, 600);
+
+        book1.setOnAction(e -> {
+            ReadingView reading = new ReadingView();
+            primaryWindow.setScene(reading.getScene(primaryWindow, scene));
+        });
+
         return scene;
     }
 }
