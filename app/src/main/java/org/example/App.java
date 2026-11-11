@@ -4,18 +4,48 @@
 package org.example;
 
 import javafx.application.*;
+import javafx.geometry.Pos;
 import javafx.scene.*;
+import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class App extends Application{
 
     @Override 
-    public void start(Stage primaryStage) {
+    public void start(Stage primaryWindow) {
+        primaryWindow.setTitle("Application Name");
+
+        //window creation
         StackPane root = new StackPane();
-        Scene scene = new Scene(root, 400, 300);
-        primaryStage.setScene(scene);
-        primaryStage.show();
+
+        // Window elements
+        Text title = new Text("Menu");
+        Button library = new Button("Library");
+
+        // Element Modification
+        root.getChildren().add(title);
+        root.getChildren().add(library);
+
+        // Element Positioning
+        root.setAlignment(title, Pos.TOP_CENTER);
+
+        
+        //Window settings
+        Scene scene = new Scene(root, 800, 600);
+        primaryWindow.setMinHeight(600);
+        primaryWindow.setMinWidth(800);
+        primaryWindow.setFullScreen(false);
+        
+        library.setOnAction(e -> {
+            Library libraryView = new Library();
+            primaryWindow.setScene(libraryView.getScene(primaryWindow, scene));
+        });
+        
+        //View = true
+        primaryWindow.setScene(scene);
+        primaryWindow.show();
     }
 
     public static void main(String[] args) {
