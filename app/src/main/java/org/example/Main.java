@@ -1,6 +1,7 @@
+package org.example;
+
 import java.nio.file.Path;
 import java.util.Scanner;
-import java.io.File;
 
 public class Main {
 
@@ -13,9 +14,7 @@ public class Main {
         switch (level) {
             case EASY:
                 return Difficulty.MEDIUM;
-            case MEDIUM:
-                return Difficulty.HARD;
-            case HARD:
+            case MEDIUM, HARD:
                 return Difficulty.HARD;
             default:
                 return level;
@@ -159,12 +158,12 @@ public class Main {
         System.out.println("Adaptive Reading Quiz System");
          
         // Load questions
-        Path path1 = Path.of("..", "data", "questions", "Question_BankChap" + chapter + ".txt");
+        Path path1 = Path.of("app", "data", "questions", "Question_BankChap" + chapter + ".txt");
         Version0IO.intakeQuestions(path1.toFile());
 
         while (true) {
 
-            Path path2 = Path.of("..", "data", "books", "Chapter_" + chapter + "_SherlockStudy.txt");
+            Path path2 = Path.of("app", "data", "books", "Chapter_" + chapter + "_SherlockStudy.txt");
 
             if (!path2.toFile().exists()) {
                 System.out.println("\nNo more chapters available.");

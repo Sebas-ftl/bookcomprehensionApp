@@ -11,9 +11,9 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-public class App extends Application{
+public class App extends Application {
 
-    @Override 
+    @Override
     public void start(Stage primaryWindow) {
         primaryWindow.setTitle("Application Name");
 
@@ -31,24 +31,25 @@ public class App extends Application{
         // Element Positioning
         root.setAlignment(title, Pos.TOP_CENTER);
 
-        
+
         //Window settings
         Scene scene = new Scene(root, 800, 600);
         primaryWindow.setMinHeight(600);
         primaryWindow.setMinWidth(800);
         primaryWindow.setFullScreen(false);
-        
+
         library.setOnAction(e -> {
             Library libraryView = new Library();
+            libraryView.initializeLibrary();
             primaryWindow.setScene(libraryView.getScene(primaryWindow, scene));
         });
-        
+
         //View = true
         primaryWindow.setScene(scene);
         primaryWindow.show();
     }
-
     public static void main(String[] args) {
         launch(args);
     }
 }
+

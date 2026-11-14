@@ -1,11 +1,17 @@
+package org.example;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.io.File;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.function.Consumer;
 
 public class Version0IO {
+
+    //Store Books
+    public ArrayList<Book> books = new ArrayList();
 
     // Store questions by difficulty
     public static Question[] easyQuestions = new Question[5];
@@ -277,4 +283,30 @@ public class Version0IO {
             );
         }
     }
-}
+    //Grabs Information of Books in App from a file containing the information
+    public void intakeBookInfo(File bFile) {
+        if (!bFile.getName().contains("Chapter")) {
+            try (BufferedReader bookInfoInput = new BufferedReader(new FileReader(bFile))) {
+                String line, title = "", author = "", url = "";
+                while ((line = bookInfoInput.readLine()) != null) {
+                    if (line.startsWith("Title:")) {
+                        title = line.substring("Title:".length()).trim();
+                    } else if (line.startsWith("Author:")) {
+                        author = line.substring("Author:".length()).trim();
+                    } else if (line.startsWith("URL:")) {
+                        url = line.substring("URL:".length()).trim();
+                    }
+
+                }
+                Book book = new Book(title, author, url);
+                books.add(book);
+            } catch (IOException e) {
+                System.out.println("Error Finding Book Info: " + e.getMessage());
+            }
+        }
+    }
+
+    public Book returnBooks(int i) {
+        return books.get(i);
+    }
+ }
