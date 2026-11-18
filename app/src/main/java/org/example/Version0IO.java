@@ -296,9 +296,9 @@ public class Version0IO {
                     } else if (line.startsWith("URL:")) {
                         url = line.substring("URL:".length()).trim();
                     }
-
                 }
-                Book book = new Book(title, author, url);
+                Path bookfolder = bFile.toPath().getParent();
+                Book book = new Book(title, author, url, bookfolder);
                 books.add(book);
             } catch (IOException e) {
                 System.out.println("Error Finding Book Info: " + e.getMessage());

@@ -22,7 +22,7 @@ public class Library {
 
     public void initializeLibrary() {
         bookIntake.books.clear();
-    Path path = Path.of("..","app", "data", "books" );
+        Path path = Path.of("..","app", "data", "books" );
         if(!Files.exists(path)) {
             System.out.println("Directory does not exist: " + path);
             return;
@@ -69,11 +69,12 @@ public class Library {
             booksPane.getChildren().add(bookCard);
 
             bookButton.setOnAction(e -> {
-                ReadingView reading = new ReadingView();
+                chapterSelect chapterSelect = new chapterSelect();
                 primaryWindow.setScene(
-                        reading.getScene(primaryWindow, root.getScene())
+                        chapterSelect.getScene(primaryWindow, root.getScene(), currentBook)
                 );
             });
+            
             // Positioning
             ScrollPane scrollPane = new ScrollPane(booksPane);
             scrollPane.setFitToWidth(true);

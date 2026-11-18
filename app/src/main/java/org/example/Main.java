@@ -1,3 +1,8 @@
+// 
+//  Main
+//  Takes: Book selected by user
+//  With given book: get a count of the # of chapters, when a chapter is selected located chapter txt and conver to 'pages'.
+// 
 package org.example;
 
 import java.nio.file.Path;
@@ -5,7 +10,7 @@ import java.util.Scanner;
 
 public class Main {
 
-
+    //global vars
     static final int TOTAL_QUESTIONS = 5;
     static final int PASS_SCORE = 3;
 
@@ -150,75 +155,78 @@ public class Main {
         
     }
 
-    public static void main(String[] args) {
+    public void main(Book selecteBook) {
 
-        Scanner scanner = new Scanner(System.in);
-        int chapter = 1;
+        
 
-        System.out.println("Adaptive Reading Quiz System");
+        // Previous Code
+//         Scanner scanner = new Scanner(System.in);
+//         int chapter = 1;
+
+//         System.out.println("Adaptive Reading Quiz System");
          
-        // Load questions
-        Path path1 = Path.of("app", "data", "questions", "Question_BankChap" + chapter + ".txt");
-        Version0IO.intakeQuestions(path1.toFile());
+//         // Load questions
+//         Path path1 = Path.of("app", "data", "questions", "Question_BankChap" + chapter + ".txt");
+//         Version0IO.intakeQuestions(path1.toFile());
 
-        while (true) {
+//         while (true) {
 
-            Path path2 = Path.of("app", "data", "books", "Chapter_" + chapter + "_SherlockStudy.txt");
+//             Path path2 = Path.of("app", "data", "books", "Chapter_" + chapter + "_SherlockStudy.txt");
 
-            if (!path2.toFile().exists()) {
-                System.out.println("\nNo more chapters available.");
-                System.out.println("Session completed!");
-                break;
-            }
+//             if (!path2.toFile().exists()) {
+//                 System.out.println("\nNo more chapters available.");
+//                 System.out.println("Session completed!");
+//                 break;
+//             }
 
-            System.out.println("\nRead Chapter " + chapter);
+//             System.out.println("\nRead Chapter " + chapter);
 
-            Version0IO.intakeChapter(path2.toFile());
+//             Version0IO.intakeChapter(path2.toFile());
 
-            System.out.print(
-                    "\nFinished reading? Start quiz? (y/n): ");
+//             System.out.print(
+//                     "\nFinished reading? Start quiz? (y/n): ");
 
-            String choice = scanner.nextLine().trim();
+//             String choice = scanner.nextLine().trim();
 
-            if (!choice.equalsIgnoreCase("y")) {
-                System.out.println("Session ended.");
-                break;
-            }
+//             if (!choice.equalsIgnoreCase("y")) {
+//                 System.out.println("Session ended.");
+//                 break;
+//             }
 
-            boolean passed = startQuiz(scanner, chapter);
+//             boolean passed = startQuiz(scanner, chapter);
             
-            System.out.println();
+//             System.out.println();
             
-            while(true) {
-               System.out.println("What would you like to do?");
+//             while(true) {
+//                System.out.println("What would you like to do?");
                
-               if(passed == true) {
-                  System.out.println("N - Go on to the next chapter?");
-               }
+//                if(passed == true) {
+//                   System.out.println("N - Go on to the next chapter?");
+//                }
                
-               System.out.println("R - Review or retry this chapter");
-               System.out.println("Q - Quit");
+//                System.out.println("R - Review or retry this chapter");
+//                System.out.println("Q - Quit");
                
-               System.out.println("Enter your choice.");
-               String nextChoice = scanner.nextLine().trim();
+//                System.out.println("Enter your choice.");
+//                String nextChoice = scanner.nextLine().trim();
                
-               if(nextChoice.equalsIgnoreCase("N") && passed) {
-                  chapter++;
-                  break;
-               } else if(nextChoice.equalsIgnoreCase("R")) {
-                  break;
-               } else if(nextChoice.equalsIgnoreCase("Q")) {
-                  System.out.println("Session Ended.");
-                  scanner.close();
-                  return;
-               } else {
-                  System.out.println("Please use a valid input.");
-               }
-            } 
+//                if(nextChoice.equalsIgnoreCase("N") && passed) {
+//                   chapter++;
+//                   break;
+//                } else if(nextChoice.equalsIgnoreCase("R")) {
+//                   break;
+//                } else if(nextChoice.equalsIgnoreCase("Q")) {
+//                   System.out.println("Session Ended.");
+//                   scanner.close();
+//                   return;
+//                } else {
+//                   System.out.println("Please use a valid input.");
+//                }
+//             } 
 
-            // If failed, repeat the same chapter
-        }
+//             // If failed, repeat the same chapter
+//         }
 
-        scanner.close();
+//         scanner.close();
     }
 }

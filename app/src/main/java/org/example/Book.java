@@ -1,17 +1,19 @@
-// Unused: May implement in third sprint to make books easier to access and use
-
 package org.example;
+
+import java.nio.file.Path;
 
 public class Book {
 
     private final String title;
     private final String author;
     private final String bookCoverURL;
+    private final Path bookFolder;
 
-    public Book(String title, String author, String bookCoverURL){
+    public Book(String title, String author, String bookCoverURL, Path bookFolder){
       this.title = title;
       this.author = author;
       this.bookCoverURL = bookCoverURL;
+      this.bookFolder = bookFolder;
     }
     
     public String getTitle() {
@@ -26,4 +28,7 @@ public class Book {
       return bookCoverURL;
     }
 
+    public Path getBookFolder() {
+      return bookFolder;
+    }
     }
