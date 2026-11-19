@@ -10,6 +10,7 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
     id("org.openjfx.javafxplugin") version "0.1.0"
+    id("edu.sc.seis.launch4j") version "4.0.0"
 }
 
 javafx {
@@ -48,3 +49,9 @@ application {
     // Define the main class for the application.
     mainClass = "org.example.App"
 }
+
+launch4j {
+    mainClassName.set("org.example.App") // Replace with your main class
+    outfile.set("MyApp.exe")
+}
+
