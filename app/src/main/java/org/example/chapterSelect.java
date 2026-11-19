@@ -9,7 +9,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.text.Text;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -22,7 +21,7 @@ public class chapterSelect {
     private int[] unlockedChapters;
     private int chapterCount;
 
-    public Scene getScene(Stage primaryWindow, Scene libraryScene, Book selectedbook){
+    public Scene getScene(Stage primaryWindow, Scene previouScene, Book selectedbook){
         BorderPane root = new BorderPane();
 
         //  Book Loading
@@ -68,7 +67,7 @@ public class chapterSelect {
             chapterButton.setOnAction(e -> {
                 ReadingView readingmode = new ReadingView();
                 primaryWindow.setScene(
-                    readingmode.getScene(primaryWindow, libraryScene)
+                    readingmode.getScene(primaryWindow, root.getScene(), chapter)
                 );
             });
 
@@ -77,7 +76,7 @@ public class chapterSelect {
 
         // functionality
         backButton.setOnAction(e -> {
-            primaryWindow.setScene(libraryScene);
+            primaryWindow.setScene(previouScene);
         });
         
         

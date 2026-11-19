@@ -1,7 +1,6 @@
 // 
 //  Main
-//  Takes: Book selected by user
-//  With given book: get a count of the # of chapters, when a chapter is selected located chapter txt and conver to 'pages'.
+//  To Be implemented?
 // 
 package org.example;
 
@@ -157,7 +156,7 @@ public class Main {
 
     public void main(Book selecteBook) {
 
-        
+
 
         // Previous Code
 //         Scanner scanner = new Scanner(System.in);
