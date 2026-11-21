@@ -5,10 +5,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.text.Text;
+import org.jspecify.annotations.NonNull;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -20,6 +21,7 @@ public class chapterSelect {
     // global vars
     private int[] unlockedChapters;
     private int chapterCount;
+    int currentChapter = 1;
 
     public Scene getScene(Stage primaryWindow, Scene previouScene, Book selectedbook){
         BorderPane root = new BorderPane();
@@ -49,28 +51,15 @@ public class chapterSelect {
 
         // content
         Text header = new Text("Select a chapter from " + selectedbook.getTitle());
-        Text chapterCountDisplay = new Text("Chapter Count: "+chapterCount);
+        Text chapterCountDisplay = new Text("Chapter Count: "+ chapterCount);
         VBox chapterContainer = new VBox(5);
         chapterContainer.setAlignment(Pos.CENTER);
         Button backButton = new Button("Back");
 
         // Dynamic additions
         for (Path chapter : chapters) {
-            // int counter = 0;
-            Button chapterButton = new Button(chapter.getFileName().toString());
-
-            // DISABLE BUTTON FEATURE
-            // if(unlockedChapters[counter] != 1) {
-            //     chapterButton.setDisable(true);
-            // }
-
-            chapterButton.setOnAction(e -> {
-                ReadingView readingmode = new ReadingView();
-                primaryWindow.setScene(
-                    readingmode.getScene(primaryWindow, root.getScene(), chapter)
-                );
-            });
-
+            Button chapterButton = createChapterButton(primaryWindow, chapter, root, selectedbook, previouScene, currentChapter);
+            currentChapter++;
             chapterContainer.getChildren().add(chapterButton);
         }
 
@@ -99,5 +88,22 @@ public class chapterSelect {
         //view
         Scene scene = new Scene(root, 800, 600);
         return scene;
+    }
+
+    private @NonNull Button createChapterButton(Stage primaryWindow, Path chapter, BorderPane root, Book selectedbook, Scene mainScene, int currentChapter) {
+        Button chapterButton = new Button(chapter.getFileName().toString());
+
+        // DISABLE BUTTON FEATURE
+        // if(unlockedChapters[counter] != 1) {
+        //     chapterButton.setDisable(true);
+        // }
+
+        chapterButton.setOnAction(e -> {
+            ReadingView readingmode = new ReadingView();
+            primaryWindow.setScene(
+                readingmode.getScene(primaryWindow, root.getScene(), chapter, chapterCount, selectedbook, mainScene, currentChapter)
+            );
+        });
+        return chapterButton;
     }
 }

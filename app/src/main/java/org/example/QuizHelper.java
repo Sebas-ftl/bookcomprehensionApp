@@ -4,10 +4,9 @@
 // 
 package org.example;
 
-import java.nio.file.Path;
 import java.util.Scanner;
 
-public class Main {
+public class QuizHelper {
 
     //global vars
     static final int TOTAL_QUESTIONS = 5;

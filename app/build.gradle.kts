@@ -51,7 +51,9 @@ application {
 }
 
 launch4j {
-    mainClassName.set("org.example.App") // Replace with your main class
-    outfile.set("MyApp.exe")
+    mainClassName.set("org.example.Launcher")
+    outfile.set("ReadingComp.exe")
+    headerType.set("console")
+    chdir.set("")
 }
 

@@ -2,7 +2,6 @@ package org.example;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -31,10 +30,10 @@ public class ReadingView {
     private boolean maxReadingReminderShown;
     private Timeline maxReadingReminder;
 
-    public Scene getScene(Stage primaryWindow, Scene previouScene, Path chaptertxt){
+    public Scene getScene(Stage primaryWindow, Scene previouScene, Path chaptertxt, int chapterCount, Book selectedbook, Scene mainScene, int currentChapter){
         BorderPane root = new BorderPane();
 
-        // Page preping
+        // Page prepping
         try {
             chapterText = Files.readString(chaptertxt);
         }catch(IOException e){
@@ -60,6 +59,8 @@ public class ReadingView {
         Button nextPage = new Button("Next");
         Button prevPage = new Button("Previous");
         Button backButton = new Button("Back");
+        Button quizButton = new Button("Start Quiz");
+        HBox buttonBox = new HBox(650);
 
         // Dynamic additions
         leftPage.setText(pages.get(currentPage));
@@ -82,6 +83,10 @@ public class ReadingView {
                 currentPage += 2;
                 updatePageText(pages, leftPage, rightPage);
                 startPageTimer();
+                if(currentPage + 2 >= pages.size()) {
+                    buttonBox.getChildren().remove(nextPage);
+                    buttonBox.getChildren().add(quizButton);
+                }
             }
         });
         
@@ -95,7 +100,10 @@ public class ReadingView {
             }
         });
 
-
+        quizButton.setOnAction(e -> {
+            QuizView quizMode =  new QuizView();
+            primaryWindow.setScene(quizMode.getScene(primaryWindow, chapterCount, selectedbook, previouScene, mainScene, currentChapter));
+        });
         // formatting content
         leftPage.setWrapText(true);
         leftPage.setEditable(false);
@@ -109,7 +117,8 @@ public class ReadingView {
             leftPage,
             rightPage
         );
-        HBox buttonBox = new HBox(650);
+
+
         buttonBox.getChildren().addAll(
             prevPage,
             nextPage
@@ -120,6 +129,7 @@ public class ReadingView {
             pageContainer,
             buttonBox
         );
+
 
         // positioning / adding to root
             root.setCenter(contentBox);

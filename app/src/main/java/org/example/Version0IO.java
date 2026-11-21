@@ -6,7 +6,9 @@ import java.io.IOException;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.function.Consumer;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class Version0IO {
 
@@ -169,7 +171,7 @@ public class Version0IO {
 
                     case "EASY":
 
-                        if (easyCount >= easyQuestions.length) {
+                        if (easyCount >= 5) {
                             throw new IOException(
                                 "Too many EASY questions."
                             );
@@ -180,10 +182,9 @@ public class Version0IO {
                         break;
 
                     case "MEDIUM":
-
-                        if (mediumCount >= mediumQuestions.length) {
+                        if(mediumCount >= 5) {
                             throw new IOException(
-                                "Too many MEDIUM questions."
+                                    "Too many HARD questions."
                             );
                         }
 
@@ -193,7 +194,7 @@ public class Version0IO {
 
                     case "HARD":
 
-                        if (hardCount >= hardQuestions.length) {
+                        if (hardCount >= 5) {
                             throw new IOException(
                                 "Too many HARD questions."
                             );
@@ -209,6 +210,9 @@ public class Version0IO {
             System.out.println("Easy questions: " + easyCount);
             System.out.println("Medium questions: " + mediumCount);
             System.out.println("Hard questions: " + hardCount);
+            Collections.shuffle(Arrays.asList(easyQuestions));
+            Collections.shuffle(Arrays.asList(mediumQuestions));
+            Collections.shuffle(Arrays.asList(hardQuestions));
 
         } catch (IOException e) {
 
@@ -220,7 +224,6 @@ public class Version0IO {
 
     // Select the next question based on difficulty
     public static Question pickQuestion(Difficulty level) {
-
         switch (level) {
 
             case EASY:
@@ -264,8 +267,8 @@ public class Version0IO {
         }
     }
 
-    // Read and display chapter content
-    public static void intakeChapter(File cFile) {
+    // Old Terminal Version of reading and display chapter content
+    /* public static void intakeChapter(File cFile) {
 
         try (BufferedReader chapterInput =
                 new BufferedReader(new FileReader(cFile))) {
@@ -283,6 +286,7 @@ public class Version0IO {
             );
         }
     }
+     */
     //Grabs Information of Books in App from a file containing the information
     public void intakeBookInfo(File bFile) {
         if (!bFile.getName().contains("Chapter")) {
@@ -304,9 +308,5 @@ public class Version0IO {
                 System.out.println("Error Finding Book Info: " + e.getMessage());
             }
         }
-    }
-
-    public Book returnBooks(int i) {
-        return books.get(i);
     }
  }
