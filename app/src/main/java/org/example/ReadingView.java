@@ -2,13 +2,17 @@ package org.example;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import java.io.IOException;
@@ -29,10 +33,10 @@ public class ReadingView {
     private long pageStartedAtNanos;
     private boolean maxReadingReminderShown;
     private Timeline maxReadingReminder;
+    private Stage primaryWindow;
 
     public Scene getScene(Stage primaryWindow, Scene previouScene, Path chaptertxt, int chapterCount, Book selectedbook, Scene mainScene, int currentChapter){
-        BorderPane root = new BorderPane();
-
+        this.primaryWindow = primaryWindow;
         // Page prepping
         try {
             chapterText = Files.readString(chaptertxt);
@@ -44,30 +48,47 @@ public class ReadingView {
         String[] words = chapterText.split("\\s+");
         List<String> pages = new ArrayList<>();
 
-        for (int i=0; i<words.length; i+=300) {
-            int end = Math.min(i + 300, words.length);
+        for (int i=0; i<words.length; i+=160) {
+            int end = Math.min(i + 160, words.length);
 
             String pageText = String.join(" ", Arrays.copyOfRange(words, i, end));
             pages.add(pageText);
         }
+        if (pages.isEmpty()) {
+            pages.add("");
+        }
         currentPage = 0;
 
-        // content
-        HBox pageContainer = new HBox(20);
-        TextArea leftPage = new TextArea();
-        TextArea rightPage = new TextArea();
+        BorderPane root = new BorderPane();
+        root.getStyleClass().add("cozy-root");
+        Text chapterTitle = new Text(chaptertxt.getFileName().toString());
+        chapterTitle.getStyleClass().add("section-title");
+        HBox header = new HBox(chapterTitle);
+        header.getStyleClass().add("top-bar");
+        root.setTop(header);
+
+        HBox pageContainer = new HBox(24);
+        pageContainer.setAlignment(Pos.CENTER);
+        Label leftPage = new Label(pages.get(currentPage));
+        Label rightPage = new Label(currentPage + 1 < pages.size()
+                ? pages.get(currentPage + 1) : "");
         Button nextPage = new Button("Next");
         Button prevPage = new Button("Previous");
         Button backButton = new Button("Back");
         Button quizButton = new Button("Start Quiz");
-        HBox buttonBox = new HBox(650);
+        nextPage.getStyleClass().add("primary-button");
+        prevPage.getStyleClass().add("secondary-button");
+        backButton.getStyleClass().add("secondary-button");
+        quizButton.getStyleClass().add("primary-button");
 
-        // Dynamic additions
-        leftPage.setText(pages.get(currentPage));
-        if (currentPage+1 < pages.size()) {
-            rightPage.setText(pages.get(currentPage+1));
-        } else {
-            rightPage.setText("");
+        HBox buttonBox = new HBox(16);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.setPadding(new Insets(16));
+        buttonBox.getChildren().add(prevPage);
+        buttonBox.getChildren().add(nextPage);
+        if (currentPage + 2 >= pages.size()) {
+            buttonBox.getChildren().remove(nextPage);
+            buttonBox.getChildren().add(quizButton);
         }
 
 
@@ -85,7 +106,9 @@ public class ReadingView {
                 startPageTimer();
                 if(currentPage + 2 >= pages.size()) {
                     buttonBox.getChildren().remove(nextPage);
-                    buttonBox.getChildren().add(quizButton);
+                    if (!buttonBox.getChildren().contains(quizButton)) {
+                        buttonBox.getChildren().add(quizButton);
+                    }
                 }
             }
         });
@@ -97,50 +120,59 @@ public class ReadingView {
                 currentPage -= 2;
                 updatePageText(pages, leftPage, rightPage);
                 startPageTimer();
+                if (buttonBox.getChildren().remove(quizButton)) {
+                    buttonBox.getChildren().add(nextPage);
+                }
             }
         });
 
         quizButton.setOnAction(e -> {
+            finishCurrentPage(false);
             QuizView quizMode =  new QuizView();
             primaryWindow.setScene(quizMode.getScene(primaryWindow, chapterCount, selectedbook, previouScene, mainScene, currentChapter));
         });
         // formatting content
         leftPage.setWrapText(true);
-        leftPage.setEditable(false);
         rightPage.setWrapText(true);
-        rightPage.setEditable(false);
-
-        leftPage.setPrefHeight(500);
-        rightPage.setPrefHeight(500);
+        leftPage.setAlignment(Pos.TOP_LEFT);
+        rightPage.setAlignment(Pos.TOP_LEFT);
+        leftPage.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        rightPage.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        HBox.setHgrow(leftPage, Priority.ALWAYS);
+        HBox.setHgrow(rightPage, Priority.ALWAYS);
+        leftPage.getStyleClass().add("reading-page");
+        rightPage.getStyleClass().add("reading-page");
 
         pageContainer.getChildren().addAll(
             leftPage,
             rightPage
         );
 
-
-        buttonBox.getChildren().addAll(
-            prevPage,
-            nextPage
-        );
-
-        VBox contentBox = new VBox(15);
+        VBox contentBox = new VBox(18);
+        contentBox.setAlignment(Pos.CENTER);
+        contentBox.setPadding(new Insets(20, 32, 24, 32));
+        VBox.setVgrow(pageContainer, Priority.ALWAYS);
         contentBox.getChildren().addAll(
             pageContainer,
             buttonBox
         );
 
-
-        // positioning / adding to root
-            root.setCenter(contentBox);
-            root.setBottom(backButton);
-        //view
-        Scene scene = new Scene(root, 800, 600);
+        HBox footer = new HBox(backButton);
+        footer.setPadding(new Insets(0, 24, 18, 24));
+        root.setCenter(contentBox);
+        root.setBottom(footer);
+        BorderPane.setMargin(header, Insets.EMPTY);
+        Scene scene = new Scene(root, 1280, 800);
+        CozyTheme.apply(scene);
+        leftPage.prefWidthProperty().bind(scene.widthProperty().subtract(100).divide(2));
+        rightPage.prefWidthProperty().bind(scene.widthProperty().subtract(100).divide(2));
+        leftPage.prefHeightProperty().bind(scene.heightProperty().subtract(190));
+        rightPage.prefHeightProperty().bind(scene.heightProperty().subtract(190));
         startPageTimer();
         return scene;
     }
 
-    private void updatePageText(List<String> pages, TextArea leftPage, TextArea rightPage) {
+    private void updatePageText(List<String> pages, Label leftPage, Label rightPage) {
         leftPage.setText(pages.get(currentPage));
         if (currentPage + 1 < pages.size()) {
             rightPage.setText(pages.get(currentPage + 1));
@@ -189,9 +221,11 @@ public class ReadingView {
 
     private void showReadingReminder(String message) {
         Alert reminder = new Alert(Alert.AlertType.INFORMATION);
+        reminder.initOwner(primaryWindow);
         reminder.setTitle("Reading Reminder");
-        reminder.setHeaderText(null);
+        reminder.setHeaderText("A little reading nudge");
         reminder.setContentText(message);
+        CozyTheme.apply(reminder);
         reminder.show();
     }
 }

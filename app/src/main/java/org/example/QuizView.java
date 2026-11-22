@@ -4,9 +4,9 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.geometry.Insets;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.nio.file.Path;
@@ -27,37 +27,42 @@ public class QuizView {
         currentQuestion = Version0IO.pickQuestion(level);
 
         ToggleGroup group = new ToggleGroup();
-        VBox contentBox = new VBox(15);
         BorderPane root = new BorderPane();
+        root.getStyleClass().add("cozy-root");
+        Text title = new Text("Chapter Quiz");
+        title.getStyleClass().add("section-title");
+        BorderPane header = new BorderPane(title);
+        header.getStyleClass().add("top-bar");
+        root.setTop(header);
+
+        VBox contentBox = new VBox(22);
+        contentBox.setAlignment(Pos.CENTER_LEFT);
+        contentBox.setPadding(new Insets(36));
+        contentBox.getStyleClass().add("page-card");
+        contentBox.setMaxWidth(900);
+
         Button submitQuestion = new Button("Submit Question");
-        HBox buttonBox = new HBox();
+        submitQuestion.getStyleClass().add("primary-button");
         RadioButton[] answerList = initAnswers(currentQuestion);
 
         Label questionText = new Label("Question " + questionCount + ": " + currentQuestion);
-        questionText.setMinWidth(50);
-        questionText.setMinHeight(50);
-        questionText.setFont(new Font("Arial", 18));
+        questionText.setWrapText(true);
+        questionText.getStyleClass().add("question-text");
 
         for(RadioButton radiobutton : answerList) {
             radiobutton.setToggleGroup(group);
+            radiobutton.getStyleClass().add("question-choice");
         }
 
-        contentBox.getChildren().addAll(
-                buttonBox,
-                questionText
-        );
+        contentBox.getChildren().add(questionText);
 
         for(RadioButton radiobutton : answerList) {
-           contentBox.getChildren().addAll(
-                   radiobutton
-           );
+           contentBox.getChildren().add(radiobutton);
         }
 
-        buttonBox.getChildren().addAll(
-                submitQuestion
-        );
+        contentBox.getChildren().add(submitQuestion);
 
-            submitQuestion.setOnAction(e -> {
+        submitQuestion.setOnAction(e -> {
                 Toggle selected = group.getSelectedToggle();
                 if (selected != null) {
                     RadioButton selectedRadio = (RadioButton) selected;
@@ -69,25 +74,28 @@ public class QuizView {
                         finished.setTitle("Quiz Complete");
                         finished.setHeaderText("You completed the quiz!");
                         finished.getButtonTypes().setAll(summaryButton);
+                        finished.initOwner(primaryWindow);
+                        CozyTheme.apply(finished);
                         Optional<ButtonType> result = finished.showAndWait();
                         if (result.isPresent() && result.get() == summaryButton) {
                             QuizSummaryView summaryView = new QuizSummaryView();
                             updateQuizQuestion(questionText, label, answerList, group);
                             primaryWindow.setScene(
-                                    summaryView.getScene(primaryWindow, MAX_QUESTIONS, correctQuestionCount, previouScene, mainScene, currentChapter)
+                                    summaryView.getScene(primaryWindow, MAX_QUESTIONS, correctQuestionCount,
+                                            previouScene, mainScene, currentChapter, chapterCount, selectedbook)
                             );
+                            return;
                         }
 
                     }
                     updateQuizQuestion(questionText, label, answerList, group);
                 }
-            });
-
+        });
 
         root.setCenter(contentBox);
-        root.setRight(submitQuestion);
-        root.setAlignment(submitQuestion, Pos.CENTER_RIGHT);
-        return new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 1280, 800);
+        CozyTheme.apply(scene);
+        return scene;
     }
 
 

@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -25,19 +26,15 @@ public class chapterSelect {
 
     public Scene getScene(Stage primaryWindow, Scene previouScene, Book selectedbook){
         BorderPane root = new BorderPane();
+        root.getStyleClass().add("cozy-root");
 
         //  Book Loading
-        List<Path> chapters = new ArrayList<>();
-
-        Path bookFolder = selectedbook.getBookFolder();
-        try (Stream<Path> files = Files.list(bookFolder)) {
-            chapters = files
-                .filter(Files::isRegularFile)
-                .filter(f -> f.getFileName().toString().contains("Chapter"))
-                .sorted()
-                .toList();
-        } catch (Exception e) {
-            System.out.println("Error Reading files in book path");
+        List<Path> chapters;
+        try {
+            chapters = getChapterPaths(selectedbook);
+        } catch (java.io.IOException e) {
+            System.err.println("Error reading chapter files: " + e.getMessage());
+            chapters = List.of();
         }
         chapterCount = chapters.size();
 
@@ -51,10 +48,13 @@ public class chapterSelect {
 
         // content
         Text header = new Text("Select a chapter from " + selectedbook.getTitle());
+        header.getStyleClass().add("section-title");
         Text chapterCountDisplay = new Text("Chapter Count: "+ chapterCount);
+        chapterCountDisplay.getStyleClass().add("body-text");
         VBox chapterContainer = new VBox(5);
         chapterContainer.setAlignment(Pos.CENTER);
         Button backButton = new Button("Back");
+        backButton.getStyleClass().add("secondary-button");
 
         // Dynamic additions
         for (Path chapter : chapters) {
@@ -75,23 +75,33 @@ public class chapterSelect {
         VBox contentBox = new VBox(15);
         contentBox.setAlignment(Pos.CENTER);
         contentBox.setPadding(new Insets(20));
+        contentBox.getStyleClass().add("page-card");
+        contentBox.setMaxWidth(780);
+
+        ScrollPane chapterScroll = new ScrollPane(chapterContainer);
+        chapterScroll.setFitToWidth(true);
+        chapterScroll.setMaxHeight(540);
+        chapterScroll.getStyleClass().add("library-scroll");
         contentBox.getChildren().addAll(
             header,
             chapterCountDisplay,
-            chapterContainer
+            chapterScroll
         );
 
         // positioning / adding to root
         root.setCenter(contentBox);
         root.setBottom(backButton);
+        BorderPane.setMargin(backButton, new Insets(12, 24, 20, 24));
 
         //view
-        Scene scene = new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 1280, 800);
+        CozyTheme.apply(scene);
         return scene;
     }
 
     private @NonNull Button createChapterButton(Stage primaryWindow, Path chapter, BorderPane root, Book selectedbook, Scene mainScene, int currentChapter) {
         Button chapterButton = new Button(chapter.getFileName().toString());
+        chapterButton.getStyleClass().add("chapter-button");
 
         // DISABLE BUTTON FEATURE
         // if(unlockedChapters[counter] != 1) {
@@ -105,5 +115,15 @@ public class chapterSelect {
             );
         });
         return chapterButton;
+    }
+
+    public static List<Path> getChapterPaths(Book selectedBook) throws java.io.IOException {
+        try (Stream<Path> files = Files.list(selectedBook.getBookFolder())) {
+            return files
+                    .filter(Files::isRegularFile)
+                    .filter(file -> file.getFileName().toString().contains("Chapter"))
+                    .sorted()
+                    .toList();
+        }
     }
 }

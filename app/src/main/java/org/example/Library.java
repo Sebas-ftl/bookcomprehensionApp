@@ -16,6 +16,10 @@ import java.nio.file.Path;
 import java.util.stream.Stream;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 
 public class Library {
     Version0IO bookIntake = new Version0IO();
@@ -44,28 +48,46 @@ public class Library {
 
     public Scene getScene(Stage primaryWindow, Scene menuScene){
         BorderPane root = new BorderPane();
+        root.getStyleClass().add("cozy-root");
         Button menuButton = new Button("Menu");
+        menuButton.getStyleClass().add("secondary-button");
         Text title = new Text("Library");
+        title.getStyleClass().add("section-title");
         FlowPane booksPane = new FlowPane();
         booksPane.setHgap(20);
         booksPane.setVgap(20);
         booksPane.setPadding(new javafx.geometry.Insets(20));
-        root.getChildren().add(title);
-        root.getChildren().add(menuButton);
+        booksPane.setAlignment(Pos.TOP_LEFT);
 
         for (Book currentBook : bookIntake.books) {
 
-            ImageView cover = new ImageView(new Image(currentBook.getCoverURL()));
-            cover.setFitWidth(90);
+            String coverResource = getCoverResource(currentBook);
+            Image coverImage = new Image(
+                    coverResource,
+                    180,
+                    260,
+                    true,
+                    true);
+            ImageView cover = new ImageView(coverImage);
+            cover.setFitWidth(180);
+            cover.setFitHeight(260);
             cover.setPreserveRatio(true);
 
-            //Initialize Book Button
             Button bookButton = new Button(currentBook.getTitle());
+            bookButton.getStyleClass().add("book-title");
+            bookButton.setWrapText(true);
+            bookButton.setMaxWidth(200);
+            bookButton.setMinHeight(52);
+
+            Text author = new Text(currentBook.getAuthor());
+            author.getStyleClass().add("book-author");
 
             //Vertical Column for Books
             VBox bookCard = new VBox(10);
+            bookCard.setAlignment(Pos.CENTER);
+            bookCard.getStyleClass().add("book-card");
 
-            bookCard.getChildren().addAll(cover, bookButton);
+            bookCard.getChildren().addAll(cover, bookButton, author);
             booksPane.getChildren().add(bookCard);
 
             bookButton.setOnAction(e -> {
@@ -75,23 +97,36 @@ public class Library {
                 );
             });
             
-            // Positioning
-            ScrollPane scrollPane = new ScrollPane(booksPane);
-            scrollPane.setFitToWidth(true);
-
-            VBox topSection = new VBox(10);
-            topSection.setPadding(new javafx.geometry.Insets(10));
-            topSection.getChildren().addAll(title, menuButton);
-
-            root.setTop(topSection);
-            root.setCenter(scrollPane);
-
-            // Buttons
-            menuButton.setOnAction(e -> {
-                primaryWindow.setScene(menuScene);
-            });
         }
 
-        return new Scene(root, 800, 600);
+        ScrollPane scrollPane = new ScrollPane(booksPane);
+        scrollPane.setFitToWidth(true);
+        scrollPane.getStyleClass().add("library-scroll");
+        Region headerSpacer = new Region();
+        HBox.setHgrow(headerSpacer, Priority.ALWAYS);
+        HBox topSection = new HBox(20, title, menuButton, headerSpacer,
+                new GardenIllustration(250, 174));
+        topSection.setAlignment(Pos.CENTER_LEFT);
+        topSection.setPadding(new javafx.geometry.Insets(12, 28, 12, 28));
+        topSection.getStyleClass().add("top-bar");
+        root.setTop(topSection);
+        root.setCenter(new StackPane(new BookshelfDecoration(0.2), scrollPane));
+
+        menuButton.setOnAction(e -> primaryWindow.setScene(menuScene));
+
+        Scene scene = new Scene(root, 1280, 800);
+        CozyTheme.apply(scene);
+        return scene;
+    }
+
+    private String getCoverResource(Book book) {
+        String title = book.getTitle().toLowerCase();
+        if (title.contains("study in scarlet")) {
+            return Library.class.getResource("/study-in-scarlet-cover.png").toExternalForm();
+        }
+        if (title.contains("christmas carol")) {
+            return Library.class.getResource("/christmas-carol-cover.png").toExternalForm();
+        }
+        return book.getCoverURL();
     }
 }

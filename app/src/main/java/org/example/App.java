@@ -7,7 +7,12 @@ import javafx.application.*;
 import javafx.geometry.Pos;
 import javafx.scene.*;
 import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -15,28 +20,41 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryWindow) {
-        primaryWindow.setTitle("Application Name");
+        primaryWindow.setTitle("Quizling");
+        primaryWindow.setResizable(false);
 
-        //window creation
-        StackPane root = new StackPane();
+        BorderPane root = new BorderPane();
+        root.getStyleClass().add("cozy-root");
 
-        // Window elements
-        Text title = new Text("Menu");
-        Button library = new Button("Library");
+        Text title = new Text("Quizling");
+        title.getStyleClass().add("app-title");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox header = new HBox(20, title, spacer, new GardenIllustration());
+        header.setAlignment(Pos.CENTER_LEFT);
+        header.getStyleClass().add("top-bar");
+        root.setTop(header);
 
-        // Element Modification
-        root.getChildren().add(title);
-        root.getChildren().add(library);
+        Text welcome = new Text("A quiet place to read");
+        welcome.getStyleClass().add("section-title");
+        Text subtitle = new Text("Choose a book and settle into a chapter.");
+        subtitle.getStyleClass().add("body-text");
+        Button library = new Button("Open Library");
+        library.getStyleClass().add("primary-button");
 
-        // Element Positioning
-        root.setAlignment(title, Pos.TOP_CENTER);
+        VBox menuCard = new VBox(18, welcome, subtitle, library);
+        menuCard.setAlignment(Pos.CENTER);
+        menuCard.getStyleClass().add("page-card");
+        menuCard.setMaxWidth(620);
+        StackPane menuArea = new StackPane(new BookshelfDecoration(0.32), menuCard);
+        root.setCenter(menuArea);
 
-
-        //Window settings
-        Scene scene = new Scene(root, 800, 600);
-        primaryWindow.setMinHeight(600);
-        primaryWindow.setMinWidth(800);
-        primaryWindow.setFullScreen(false);
+        Scene scene = new Scene(root, 1280, 800);
+        CozyTheme.apply(scene);
+        primaryWindow.setMinWidth(1280);
+        primaryWindow.setMinHeight(800);
+        primaryWindow.setWidth(1280);
+        primaryWindow.setHeight(800);
 
         library.setOnAction(e -> {
             Library libraryView = new Library();
@@ -44,7 +62,6 @@ public class App extends Application {
             primaryWindow.setScene(libraryView.getScene(primaryWindow, scene));
         });
 
-        //View = true
         primaryWindow.setScene(scene);
         primaryWindow.show();
     }
@@ -52,4 +69,3 @@ public class App extends Application {
         launch(args);
     }
 }
-
