@@ -35,10 +35,10 @@ public class QuizSummaryView {
         quizSum.setWrapText(true);
         quizSum.getStyleClass().add("result-text");
         Button prevButton = new Button("Go back to Chapter");
-        Button mainButton = new Button("Go back to Library");
+        Button libButton = new Button("Go back to Library");
         Button nextButton = new Button("Go to Next Chapter");
         prevButton.getStyleClass().add("secondary-button");
-        mainButton.getStyleClass().add("secondary-button");
+        libButton.getStyleClass().add("secondary-button");
         nextButton.getStyleClass().add("primary-button");
 
         boolean passed = (double) correctCount / maxQuestions >= .6;
@@ -55,7 +55,7 @@ public class QuizSummaryView {
 
         buttonBox.getChildren().addAll(
                 prevButton,
-                mainButton
+                libButton
         );
 
         contentBox.getChildren().addAll(quizSum, buttonBox);
@@ -64,7 +64,7 @@ public class QuizSummaryView {
         primaryWindow.setScene(previouScene);
         });
 
-        mainButton.setOnAction(e -> {
+        libButton.setOnAction(e -> {
         primaryWindow.setScene(mainScene);
         });
 

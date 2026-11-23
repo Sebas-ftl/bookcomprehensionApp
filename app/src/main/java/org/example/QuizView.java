@@ -22,7 +22,7 @@ public class QuizView {
 
     public Scene getScene(Stage primaryWindow, int chapterCount, Book selectedbook, Scene previouScene, Scene mainScene, int currentChapter) {
         level = Difficulty.MEDIUM;
-        Path path1 = Path.of("..","app", "data", "questions", selectedbook.getTitle(), "Question_BankChap" + 1 + ".txt");
+        Path path1 = Path.of("..","app", "data", "questions", selectedbook.getTitle(), "Question_BankChap" + currentChapter + ".txt");
         Version0IO.intakeQuestions(path1.toFile());
         currentQuestion = Version0IO.pickQuestion(level);
 
