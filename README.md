@@ -2,7 +2,7 @@
 
 Welcome to The Quizling! A reading application for those who want to want to improve their reading comprehension!
 
-[Insert Video here later]
+![Video](https://youtu.be/auScMF9SmRg)
 
 Necessary installed versions before running: Java 21, and Gradle 9.9.0
 
